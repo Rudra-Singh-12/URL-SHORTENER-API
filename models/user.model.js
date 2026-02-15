@@ -1,0 +1,16 @@
+import { pgTable, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
+
+export const UsersTable = pgTable('users', {
+    id: uuid().primaryKey().defaultRandom(),
+
+    firstname: varchar('first_name', { length: 25 }),
+    lastname: varchar('last_name', { length: 55 }),
+
+    email: varchar({ length: 255 }).notNull().unique(),
+
+    password: text().notNull(),
+    salt: text().notNull(),
+    
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').$onUpdate(() => new Date()),
+})
